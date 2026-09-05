@@ -1,0 +1,26 @@
+## Visual Studio & .NET GitIgnore
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio files
+.vs/
+*.dotCover
+
+# Windows image caches
+Thumbs.db
+ehthumbs.db
+
+# Snapshots taken during app runtime (optional, ignore output folder)
+FaceVision/bin/
+FaceVision/Snapshots/

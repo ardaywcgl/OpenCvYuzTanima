@@ -1,147 +1,145 @@
-# 🎯 NTP_Odev_YuzTanima - Gerçek Zamanlı Yüz Tespiti
+<div align="center">
 
-OpenCvSharp ve kamera girişi kullanarak gerçek zamanlı yüz tespiti yapan C# Windows Forms uygulaması.
+# ⚡ FaceVision Studio Pro
+### Real-Time Face & Eye Detection Engine with Computer Vision
 
-## 📋 Özellikler
+[![.NET 9.0](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![OpenCvSharp4](https://img.shields.io/badge/OpenCvSharp-4.11-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://github.com/shimat/opencvsharp)
+[![C# 13](https://img.shields.io/badge/C%23-13.0-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://docs.microsoft.com/en-us/dotnet/csharp/)
+[![Windows Forms](https://img.shields.io/badge/UI-Windows%20Forms-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-- **Gerçek Zamanlı Yüz Tespiti**: Canlı kamera akışında yüzleri tespit eder
-- **Gri Tonlama Dönüşümü**: Kamera karelerini işleme için gri tona çevirir
-- **Görsel Geri Bildirim**: Tespit edilen yüzlerin etrafına kırmızı dikdörtgen çizer
-- **Hata Yönetimi**: Kamera ve dosya işlemleri için kapsamlı hata yönetimi
-- **Kaynak Yönetimi**: Uygulama kapanırken kaynakların düzgün temizlenmesi
+<p align="center">
+  <b>FaceVision Studio</b> is a modern, high-performance desktop application built with <b>.NET 9</b> and <b>OpenCvSharp4</b>. It provides real-time facial feature extraction, eye tracking, dynamic image filtering, live performance telemetry (FPS / latency), and snapshot archiving through an asynchronous, memory-leak-free architecture.
+</p>
 
-## 🛠️ Kullanılan Teknolojiler
+[English](#-key-features) • [Türkçe Dokümantasyon](#-türkçe-özet) • [Architecture](#-system-architecture) • [Getting Started](#-getting-started)
 
-- **.NET 9.0** - Modern .NET framework
-- **Windows Forms** - Masaüstü uygulama framework'ü
-- **OpenCvSharp4** - C# için bilgisayar görü kütüphanesi
-- **Haar Cascade Classifier** - Yüz tespiti algoritması
-
-## 📦 Gereksinimler
-
-- Windows 10/11
-- .NET 9.0 SDK
-- Webcam veya kamera cihazı
-- Visual Studio 2022 veya VS Code (isteğe bağlı)
-
-## 🚀 Kurulum ve Ayarlama
-
-### 1. Repository'yi Klonlayın
-```bash
-git clone https://github.com/kullaniciadi/NTP_Odev_YuzTanima.git
-cd NTP_Odev_YuzTanima
-```
-
-### 2. Bağımlılıkları Geri Yükleyin
-```bash
-dotnet restore
-```
-
-### 3. Projeyi Derleyin
-```bash
-dotnet build
-```
-
-### 4. Uygulamayı Çalıştırın
-```bash
-dotnet run
-```
-
-## 🎮 Nasıl Kullanılır
-
-1. **Uygulamayı Başlatın**: Çalıştırılabilir dosyayı çalıştırın veya `dotnet run` kullanın
-2. **Kamerayı Başlatın**: "Kamerayı Başlat" butonuna tıklayın
-3. **Yüz Tespiti**: Uygulama kamera akışında otomatik olarak yüzleri tespit edecek
-4. **Görsel Geri Bildirim**: Tespit edilen yüzler kırmızı dikdörtgenlerle vurgulanacak
-5. **Uygulamayı Kapatın**: X butonunu kullanarak kapatın, kaynaklar otomatik olarak temizlenecek
-
-## 📁 Proje Yapısı
-
-```
-NTP_Odev_YuzTanima/
-├── Form1.cs                    # Ana uygulama mantığı
-├── Form1.Designer.cs           # Form tasarımı ve UI bileşenleri
-├── Program.cs                  # Uygulama giriş noktası
-├── NTP_Odev_YuzTanima.csproj   # Proje yapılandırması
-├── haarcascade_frontalface_default.xml  # Yüz tespiti modeli
-├── bin/                        # Derlenmiş ikili dosyalar
-└── README.md                   # Bu dosya
-```
-
-## 🔧 Ana Bileşenler
-
-### Form1.cs
-- **VideoCapture**: Kamera girişini yönetir
-- **CascadeClassifier**: Haar cascade'leri kullanarak yüz tespiti
-- **Timer**: Kare işleme aralığını kontrol eder
-- **Görüntü İşleme**: Gri tonlama dönüşümü ve yüz tespiti
-
-### Yüz Tespiti Süreci
-1. Kameradan kare yakala
-2. Gri tona çevir
-3. Haar cascade sınıflandırıcısını uygula
-4. Tespit edilen yüzlerin etrafına dikdörtgen çiz
-5. İşlenmiş kareyi göster
-
-## 📊 Performans
-
-- **Kare Hızı**: ~30 FPS (timer aralığı ile ayarlanabilir)
-- **Tespit Doğruluğu**: Ön yüzler için yüksek doğruluk
-- **Kaynak Kullanımı**: Gerçek zamanlı işleme için optimize edilmiş
-- **Bellek Yönetimi**: OpenCV nesnelerinin otomatik temizlenmesi
-
-## 🐛 Sorun Giderme
-
-### Yaygın Sorunlar
-
-**Kamera açılmıyor:**
-- Kameranın başka bir uygulama tarafından kullanılmadığından emin olun
-- Kamera izinlerini kontrol edin
-- Kamera sürücülerinin yüklü olduğunu doğrulayın
-
-**Haar cascade dosyası bulunamıyor:**
-- `haarcascade_frontalface_default.xml` dosyasının çıktı dizininde olduğundan emin olun
-- Dosya izinlerini kontrol edin
-
-**Performans sorunları:**
-- Daha iyi performans için timer aralığını azaltın
-- Kamerayı kullanan diğer uygulamaları kapatın
-- Yeterli sistem kaynakları olduğundan emin olun
-
-## 🤝 Katkıda Bulunma
-
-1. Repository'yi fork edin
-2. Özellik dalı oluşturun (`git checkout -b feature/HarikaOzellik`)
-3. Değişikliklerinizi commit edin (`git commit -m 'Harika Özellik Ekle'`)
-4. Dalı push edin (`git push origin feature/HarikaOzellik`)
-5. Pull Request açın
-
-## 📝 Lisans
-
-Bu proje MIT Lisansı altında lisanslanmıştır - detaylar için [LICENSE](LICENSE) dosyasına bakın.
-
-## 👨‍💻 Yazar
-
-**Yasir Arda**
-
-- Email:yasirardaayvacioglu@gmail.com
-
-
-## 🙏 Teşekkürler
-
-- Mükemmel bilgisayar görü kütüphanesi için OpenCV ekibi
-- C# wrapper için OpenCvSharp katkıcıları
-- .NET framework ve Windows Forms için Microsoft
-
-## 📈 Gelecek Geliştirmeler
-
-- [ ] Çoklu yüz tespiti algoritmaları
-- [ ] Yüz tanıma yetenekleri
-- [ ] Kayıt ve oynatma özellikleri
-- [ ] Gelişmiş görüntü işleme filtreleri
-- [ ] Çoklu dil desteği
-- [ ] Yapılandırma ayarları paneli
+</div>
 
 ---
 
-⭐ **Bu repository'yi faydalı bulduysanız yıldızlayın!**
+## 🌟 Key Features
+
+- **⚡ Real-Time Face Detection**: Utilizes optimized Haar Feature-based Cascade Classifiers (`haarcascade_frontalface_default.xml`) for ultra-low latency detection.
+- **👁️ Eye Tracking & ROI Analysis**: Nested detection algorithms to detect and track eyes within detected facial regions.
+- **🎨 Modern Dark Dashboard UI**: High-contrast, ergonomic dark theme with HUD-style corner bounding boxes and live object labels.
+- **🧪 Dynamic Image Processing Filters**:
+  - `Normal (RGB)`
+  - `Grayscale`
+  - `Canny Edge Detection`
+  - `Gaussian Blur`
+  - `Sepia Tone`
+- **📊 Real-Time Telemetry & HUD**: Live monitoring of **FPS**, **Face Count**, **Eye Count**, **Processing Latency (ms)**, and **Input Resolution**.
+- **📸 Instant Snapshot Archiving**: Captures and saves annotated video frames to a structured `Snapshots/` folder with precise millisecond timestamps.
+- **🛡️ Clean Architecture & Zero Memory Leaks**: Event-driven background worker threads and deterministic OpenCV `Mat` lifecycle management with `IDisposable`.
+
+---
+
+## 🏗️ System Architecture
+
+FaceVision is built with clean separation of concerns, ensuring maximum maintainability and testability:
+
+```
+FaceVision.sln
+│
+├── FaceVision/
+│   ├── Cascades/                     # Haar Cascade trained XML models
+│   │   ├── haarcascade_frontalface_default.xml
+│   │   └── haarcascade_eye.xml
+│   │
+│   ├── Models/                       # Domain data transfer & configuration objects
+│   │   ├── DetectionSettings.cs      # Live runtime parameters
+│   │   ├── DetectionStats.cs         # Telemetry metrics (FPS, Latency, Count)
+│   │   └── ImageFilterMode.cs        # Computer vision filter modes
+│   │
+│   ├── Services/                     # Business logic & Computer Vision pipeline
+│   │   ├── ICameraService.cs         # Camera capture abstraction
+│   │   ├── CameraService.cs          # Thread-safe background frame grabber
+│   │   ├── IFaceDetectionService.cs  # CV processing interface
+│   │   └── FaceDetectionService.cs   # Cascade evaluation, filtering & drawing
+│   │
+│   ├── Forms/                        # Presentation layer
+│   │   ├── MainForm.cs               # UI interaction & event listeners
+│   │   └── MainForm.Designer.cs      # Modern layout & controls
+│   │
+│   ├── Program.cs                    # Application entry point
+│   └── FaceVision.csproj             # SDK configuration & dependencies
+```
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+| Technology | Purpose |
+|---|---|
+| **C# 13 / .NET 9.0** | Core runtime, modern language features & high-performance asynchronous tasks |
+| **OpenCvSharp4 (v4.11)** | Native OpenCV wrapper for image processing & Haar Cascades |
+| **Windows Forms** | Desktop user interface and hardware-accelerated rendering |
+| **Haar Cascade Classifiers** | Machine learning object detection algorithms |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Windows 10 or Windows 11
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or later
+- Integrated or USB Webcam
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/ardaywcgl/OpenCvYuzTanima.git
+cd OpenCvYuzTanima
+```
+
+### 2. Restore Dependencies & Build
+```bash
+dotnet restore FaceVision.sln
+dotnet build FaceVision.sln -c Release
+```
+
+### 3. Run the Application
+```bash
+dotnet run --project FaceVision/FaceVision.csproj
+```
+
+---
+
+## 🎮 How to Use
+
+1. **Start Camera**: Click `▶ Başlat` to initialize video capture stream.
+2. **Configure Detection**:
+   - Toggle **Yüz Tespiti (Frontal Face)** or **Göz Tespiti (Eye Tracking)**.
+   - Adjust **Hassasiyet (Neighbors)** slider to tune algorithm strictness.
+   - Choose your preferred **Kutu Rengi** (Neon Green, Neon Blue, Red, Yellow, White).
+3. **Apply Filters**: Switch between Normal, Grayscale, Canny Edge, Gaussian Blur, or Sepia in real-time.
+4. **Take Snapshots**: Click `📸 Fotoğraf Çek` to save the analyzed frame to disk.
+5. **Open Storage**: Click `📁 Klasörü Aç` to instantly inspect saved snapshots.
+
+---
+
+## 🇹🇷 Türkçe Özet
+
+**FaceVision Studio**, modern C# (.NET 9) ve OpenCvSharp4 kütüphanesi kullanılarak geliştirilmiş, gerçek zamanlı yüz ve göz tespiti yapan gelişmiş bir bilgisayar görüsü masaüstü uygulamasıdır.
+
+### 📌 Öne Çıkan Nitelikler
+- **Gerçek Zamanlı Yüz ve Göz Algılama**: Haar Cascade sınıflandırıcıları ile yüksek doğruluk ve düşük gecikme süresi.
+- **Modern Koyu Dashboard Arayüzü**: HUD tarzı köşe işaretlemeleri, etiketler ve canlı telemetri (FPS, yüz/göz sayısı, ms gecikme, çözünürlük).
+- **Görüntü İşleme Filtreleri**: Gri tonlama, Canny kenar tespiti, Gaussian bulanıklaştırma ve sepia efektleri.
+- **Anlık Fotoğraf Kaydı (Snapshot)**: İşlenmiş kareyi tek tıkla `Snapshots/` dizinine zaman damgasıyla kaydetme.
+- **Temiz Mimari**: Spagetti kod içermeyen, `CameraService` ve `FaceDetectionService` katmanlarına ayrılmış, bellek sızıntısı yapmayan sağlam OOP mimarisi.
+
+---
+
+## 👨‍💻 Author & Maintainer
+
+**Yasir Arda Ayvacıoğlu**  
+- GitHub: [@ardaywcgl](https://github.com/ardaywcgl)  
+- Email: [yasirardaayvacioglu@gmail.com](mailto:yasirardaayvacioglu@gmail.com)
+
+---
+
+## 📝 License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
